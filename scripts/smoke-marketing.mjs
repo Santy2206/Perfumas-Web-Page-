@@ -32,6 +32,9 @@ const requiredFiles = [
   "index.html",
   ".htaccess",
   "shop-config.js",
+  "perfumas-crown.png",
+  "fragrances/asad-bourbon.png",
+  "departamentos/entrega-domicilio.png",
   "Images/Perfumas-logo.png",
   "HTML/about-us.html",
   "HTML/blog.html",
@@ -46,7 +49,7 @@ const requiredFiles = [
 
 const requiredIndexSnippets = [
   "Perfumas",
-  'href="/tienda"',
+  'href="/tienda/perfumeria"',
   'href="/crear"',
   'href="/carrito"',
   "Images/Perfumas-logo.png",

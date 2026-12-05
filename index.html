@@ -185,17 +185,20 @@
         border-color: rgba(202, 169, 105, 0.35) !important;
       }
 
-      @keyframes drift {
-        0%,
-        100% {
-          transform: translate3d(0, 0, 0) scale(1);
-        }
-        50% {
-          transform: translate3d(2%, -3%, 0) scale(1.05);
-        }
+      /* Light hero banners: readable dark text + deeper gold accent */
+      .hero-dark .text-gold-gradient {
+        background: none;
+        color: #8a6d2f;
       }
-      .drift {
-        animation: drift 14s ease-in-out infinite;
+
+      /* Header over light hero banners */
+      .nav-dark a,
+      .nav-dark button {
+        color: #0a0a0a !important;
+      }
+      .nav-dark a:hover,
+      .nav-dark button:hover {
+        color: #a5824a !important;
       }
 
       @keyframes pulseRing {
@@ -236,7 +239,7 @@
     </style>
   </head>
 
-  <body x-data="{ mobileOpen:false }" class="antialiased">
+  <body x-data="{ mobileOpen:false, heroDark:false }" class="antialiased">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[999] bg-gold-400 text-wine-950 px-4 py-2 text-sm font-medium rounded-sm"
@@ -247,7 +250,7 @@
     <header
       x-data="{ scrolled:false }"
       @scroll.window="scrolled = window.scrollY > 24"
-      :class="scrolled ? 'bg-wine-950/95 backdrop-blur-md py-3 shadow-lg shadow-black/30' : 'bg-transparent py-6'"
+      :class="(scrolled ? 'bg-wine-950/95 backdrop-blur-md py-3 shadow-lg shadow-black/30' : 'bg-transparent py-6') + (heroDark && !scrolled ? ' nav-dark' : '')"
       class="fixed inset-x-0 top-0 z-50 transition-all duration-500"
     >
       <div
@@ -255,75 +258,39 @@
       >
         <span class="flex shrink-0 items-center gap-2.5">
           <a
-            href="#top"
+            href="/"
             class="shrink-0 transition-opacity hover:opacity-80"
             aria-label="Ir al sitio Perfumas"
             title="Sitio Perfumas"
           >
             <img
-              src="Images/Perfumas-logo.png"
+              src="/perfumas-crown.png"
               alt=""
-              class="h-8 md:h-9 w-auto"
+              class="h-7 w-auto"
               aria-hidden="true"
             />
           </a>
           <a
-            href="/tienda"
+            href="/"
             class="font-display text-xl md:text-2xl text-gold-400 tracking-wide hover:text-gold-100 transition-colors"
             >Perfumas</a
           >
         </span>
 
-        <nav
-          class="hidden xl:flex flex-1 items-center justify-center gap-5 2xl:gap-7 text-[11px] uppercase tracking-[0.18em] text-bone/85 whitespace-nowrap"
-        >
-          <a href="#coleccion" class="hover:text-gold-400 transition-colors"
-            >Colección</a
-          >
-          <a href="#beneficios" class="hover:text-gold-400 transition-colors"
-            >Beneficios</a
-          >
-          <a href="#testimonios" class="hover:text-gold-400 transition-colors"
-            >Testimonios</a
-          >
-          <a href="#faq" class="hover:text-gold-400 transition-colors"
-            >Preguntas</a
-          >
-          <a
-            href="HTML/about-us.html"
-            class="hover:text-gold-400 transition-colors"
-            >Nosotros</a
-          >
-          <a href="HTML/blog.html" class="hover:text-gold-400 transition-colors"
-            >Blog</a
-          >
-          <a href="/tienda" class="hover:text-gold-400 transition-colors"
-            >Tienda</a
-          >
+        <nav class="hidden xl:flex flex-1 items-center justify-center gap-1 text-[11px] uppercase tracking-[0.16em] whitespace-nowrap">
+          <a href="/" class="rounded-sm px-2.5 py-2 text-bone/60 hover:text-gold-400 transition-colors">Inicio</a>
+          <a href="/crear" class="rounded-sm px-2.5 py-2 text-bone/60 hover:text-gold-400 transition-colors">Catálogo</a>
+          <a href="/tienda/insumos" class="rounded-sm px-2.5 py-2 text-bone/60 hover:text-gold-400 transition-colors">Insumos</a>
+          <a href="/tienda/hogar" class="rounded-sm px-2.5 py-2 text-bone/60 hover:text-gold-400 transition-colors">Cuidado</a>
+          <a href="/regalos" class="rounded-sm px-2.5 py-2 text-bone/60 hover:text-gold-400 transition-colors">Regalos</a>
+          <a href="/HTML/about-us.html" class="rounded-sm px-2.5 py-2 text-bone/60 hover:text-gold-400 transition-colors">Nosotros</a>
+          <a href="/HTML/blog.html" class="rounded-sm px-2.5 py-2 text-bone/60 hover:text-gold-400 transition-colors">Blog</a>
         </nav>
 
         <div class="hidden xl:flex shrink-0 items-center gap-4">
-          <a
-            href="/carrito"
-            class="text-bone hover:text-gold-400 text-lg transition-colors"
-            aria-label="Ver carrito"
-          >
-            <i class="fa-solid fa-bag-shopping"></i>
-          </a>
-          <a
-            href="/tienda"
-            class="inline-flex items-center gap-2 border hairline hover:border-gold-400 text-bone hover:text-gold-400 text-[11px] font-semibold uppercase tracking-[0.18em] px-4 py-2.5 rounded-sm transition-colors"
-          >
-            Comprar
-          </a>
-          <a
-            href="https://wa.me/573503370279"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 bg-gold-400 hover:bg-gold-300 text-wine-950 text-[11px] font-semibold uppercase tracking-[0.18em] px-5 py-2.5 rounded-sm transition-colors"
-          >
-            Escríbenos <i class="fa-brands fa-whatsapp"></i>
-          </a>
+          <a href="/carrito" class="text-bone hover:text-gold-400 text-lg transition-colors" aria-label="Carrito"><i class="fa-solid fa-bag-shopping"></i></a>
+          <a href="/cuenta/registro" class="text-xs tracking-widest text-bone/60 hover:text-gold-400 whitespace-nowrap">Crear cuenta</a>
+          <a href="/cuenta/login" class="text-xs tracking-widest text-gold-400 hover:text-gold-100 whitespace-nowrap">Iniciar sesión</a>
         </div>
 
         <button
@@ -351,7 +318,7 @@
       <div class="flex justify-between items-center px-6 py-6">
         <span class="flex items-center gap-2.5">
           <a
-            href="#top"
+            href="/"
             class="shrink-0 transition-opacity hover:opacity-80"
             @click="mobileOpen=false"
             aria-label="Ir al sitio Perfumas"
@@ -365,7 +332,7 @@
             />
           </a>
           <a
-            href="/tienda"
+            href="/tienda/perfumeria"
             class="font-display text-xl text-gold-400 tracking-wide hover:text-gold-100 transition-colors"
             @click="mobileOpen=false"
             >Perfumas</a
@@ -382,14 +349,15 @@
       <nav
         class="flex-1 flex flex-col items-center justify-center gap-7 font-display text-2xl text-bone"
       >
-        <a @click="mobileOpen=false" href="#coleccion">Colección</a>
-        <a @click="mobileOpen=false" href="#beneficios">Beneficios</a>
-        <a @click="mobileOpen=false" href="#testimonios">Testimonios</a>
-        <a @click="mobileOpen=false" href="#faq">Preguntas</a>
-        <a @click="mobileOpen=false" href="HTML/about-us.html">Nosotros</a>
-        <a @click="mobileOpen=false" href="HTML/blog.html">Blog</a>
-        <a @click="mobileOpen=false" href="#contacto">Contacto</a>
-        <a @click="mobileOpen=false" href="/tienda">Tienda</a>
+        <a @click="mobileOpen=false" href="/">Inicio</a>
+        <a @click="mobileOpen=false" href="/crear">Catálogo</a>
+        <a @click="mobileOpen=false" href="/tienda/insumos">Insumos</a>
+        <a @click="mobileOpen=false" href="/tienda/hogar">Cuidado</a>
+        <a @click="mobileOpen=false" href="/regalos">Regalos</a>
+        <a @click="mobileOpen=false" href="/HTML/about-us.html">Nosotros</a>
+        <a @click="mobileOpen=false" href="/HTML/blog.html">Blog</a>
+        <a @click="mobileOpen=false" href="/carrito">Carrito</a>
+        <a @click="mobileOpen=false" href="/cuenta/login">Iniciar sesión</a>
         <a
           @click="mobileOpen=false"
           href="/crear"
@@ -407,123 +375,193 @@
 
     <main id="main">
       <!-- ============ HERO ============ -->
+      <!-- Edit `slides` below: img = full-bleed background, pos = object-position -->
       <section
         id="top"
-        class="relative min-h-screen flex items-center bg-wine-950 overflow-hidden pt-36 pb-24 lg:pt-24"
+        class="relative min-h-[85vh] flex items-center bg-wine-950 overflow-hidden pt-28 pb-20"
+        x-data="{
+          i: 0,
+          timer: null,
+          slides: [
+            {
+              img: '/fragrances/asad-bourbon.png',
+              pos: 'center bottom',
+              banner: true,
+              eyebrow: 'Perfumería · Bogotá, Colombia',
+              title: 'El lujo de oler bien,<br /><span class=\'italic text-gold-gradient\'>sin pagar de más.</span>',
+              sub: 'Elige un perfume para llevar con la fragancia y el envase que prefieras.',
+              cta: 'Catálogo',
+              href: '/crear'
+            },
+            {
+              img: '/fragrances/odyssey-marshmallow.png',
+              pos: 'center bottom',
+              banner: true,
+              bg: '#a4d1e0',
+              dark: true,
+              eyebrow: 'Perfumería · Bogotá, Colombia',
+              title: 'El lujo de oler bien,<br /><span class=\'italic text-gold-gradient\'>sin pagar de más.</span>',
+              sub: 'Elige un perfume para llevar con la fragancia y el envase que prefieras.',
+              cta: 'Catálogo',
+              href: '/crear'
+            },
+            {
+              img: '/departamentos/entrega-domicilio.png',
+              pos: 'center bottom',
+              banner: true,
+              bg: '#171008',
+              eyebrow: 'Tienda Perfumas',
+              title: 'Ahora Perfumas<br /><span class=\'italic text-gold-gradient\'>llega a casa.</span>',
+              sub: 'Compra en línea · Envíos a toda Colombia.',
+              cta: 'Catálogo',
+              href: '/crear'
+            }
+          ],
+          next() { this.i = (this.i + 1) % this.slides.length },
+          prev() { this.i = (this.i - 1 + this.slides.length) % this.slides.length },
+          start() { this.stop(); this.timer = setInterval(() => this.next(), 6000) },
+          stop() { clearInterval(this.timer) }
+        }"
+        x-init="heroDark = !!slides[i].dark; $watch('i', v => heroDark = !!slides[v].dark); start()"
+        @mouseenter="stop()"
+        @mouseleave="start()"
+        aria-roledescription="carousel"
+        aria-label="Destacados Perfumas"
       >
-        <div
-          class="absolute -top-1/3 -left-1/4 w-[60rem] h-[60rem] rounded-full bg-gold-400/20 blur-3xl drift"
-        ></div>
-        <div
-          class="absolute -bottom-1/3 -right-1/4 w-[50rem] h-[50rem] rounded-full bg-gold-400/10 blur-3xl drift"
-          style="animation-delay: 3s"
-        ></div>
+        <!-- Full-bleed backgrounds, crossfade -->
+        <template x-for="(s, idx) in slides" :key="idx">
+          <div
+            x-show="i === idx"
+            x-transition.opacity.duration.1000ms
+            class="absolute inset-0"
+            :style="s.banner ? `background-color: ${s.bg || '#160b06'}` : ''"
+            :aria-hidden="idx !== i"
+          >
+            <img
+              :src="s.img"
+              :alt="s.eyebrow"
+              class="absolute inset-0 w-full h-full"
+              :class="s.banner ? 'object-contain' : 'object-cover'"
+              :style="`object-position: ${s.pos}`"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-r"
+              :class="s.dark ? 'from-white/70 via-white/20 to-transparent' : s.banner ? 'from-wine-950/85 via-wine-950/40 to-transparent' : 'from-wine-950/95 via-wine-950/60 to-wine-950/20'"
+            ></div>
+            <div
+              class="absolute inset-0"
+              :class="s.dark ? 'bg-gradient-to-t from-white/50 via-transparent to-transparent' : s.banner ? 'bg-gradient-to-t from-wine-950/70 via-transparent to-transparent' : 'bg-gradient-to-t from-wine-950/70 via-transparent to-wine-950/40'"
+            ></div>
+          </div>
+        </template>
 
         <div
-          class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-[1.1fr_0.9fr] gap-16 items-center relative z-10"
+          class="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10"
         >
-          <div class="reveal">
-            <p class="text-gold-400 uppercase tracking-[0.35em] text-xs mb-6">
-              Perfumería de autor · Bogotá, Colombia
-            </p>
+          <div class="max-w-2xl reveal" :class="{ 'hero-dark': slides[i].dark }">
+            <p
+              class="uppercase tracking-[0.35em] text-xs mb-6"
+              :class="slides[i].dark ? 'text-gold-600' : 'text-gold-400'"
+              x-text="slides[i].eyebrow"
+            ></p>
             <h1
-              class="font-display font-normal text-5xl md:text-6xl xl:text-7xl leading-[1.05] text-bone mb-7"
-            >
-              El lujo de oler bien,<br class="hidden md:block" />
-              <span class="italic text-gold-gradient">sin pagar de más.</span>
-            </h1>
-            <p class="text-bone/70 text-lg max-w-lg mb-10 leading-relaxed">
-              Fragancias inspiradas en las casas de perfumería más reconocidas
-              del mundo.Nuestras replicas son elaboradas a base de aceite con
-              insumos de excelente calidad. —perfumistas desde 2015.
-            </p>
-            <div class="flex flex-wrap gap-4 mb-16">
+              class="font-display font-normal text-4xl md:text-6xl xl:text-7xl leading-[1.05] mb-7"
+              :class="slides[i].dark ? 'text-wine-950' : 'text-bone'"
+              x-html="slides[i].title"
+            ></h1>
+            <p
+              class="text-lg max-w-lg mb-10 leading-relaxed"
+              :class="slides[i].dark ? 'text-wine-950/75' : 'text-bone/70'"
+              x-text="slides[i].sub"
+            ></p>
+            <div class="flex flex-wrap gap-4 mb-14">
               <a
-                href="/crear"
+                :href="slides[i].href"
                 class="inline-flex items-center gap-3 bg-gold-400 hover:bg-gold-100 text-wine-950 px-8 py-4 text-sm font-semibold uppercase tracking-[0.16em] rounded-sm transition-colors"
               >
-                Crear mi fragancia
+                <span x-text="slides[i].cta"></span>
                 <i class="fa-solid fa-arrow-right text-xs"></i>
               </a>
               <a
-                href="/tienda"
-                class="inline-flex items-center gap-3 border hairline hover:border-gold-400 text-bone hover:text-gold-400 px-8 py-4 text-sm uppercase tracking-[0.16em] rounded-sm transition-colors"
+                href="https://wa.me/573503370279"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-3 border px-8 py-4 text-sm uppercase tracking-[0.16em] rounded-sm transition-colors"
+                :class="slides[i].dark ? 'border-wine-950/40 text-wine-950 hover:border-gold-600 hover:text-gold-600' : 'hairline hover:border-gold-400 text-bone hover:text-gold-400'"
               >
-                Explorar colección
+                Escríbenos
+                <i class="fa-brands fa-whatsapp text-xs"></i>
               </a>
             </div>
             <div class="flex flex-wrap gap-10">
               <div>
-                <span class="block font-display text-3xl text-gold-400"
+                <span
+                  class="block font-display text-3xl"
+                  :class="slides[i].dark ? 'text-gold-600' : 'text-gold-400'"
                   >+8.000</span
                 >
-                <span class="text-[11px] uppercase tracking-widest text-bone/60"
+                <span
+                  class="text-[11px] uppercase tracking-widest"
+                  :class="slides[i].dark ? 'text-wine-950/60' : 'text-bone/60'"
                   >Clientes felices</span
                 >
               </div>
               <div>
-                <span class="block font-display text-3xl text-gold-400"
-                  >10+ años</span
+                <span
+                  class="block font-display text-3xl"
+                  :class="slides[i].dark ? 'text-gold-600' : 'text-gold-400'"
+                  >+11 años</span
                 >
-                <span class="text-[11px] uppercase tracking-widest text-bone/60"
+                <span
+                  class="text-[11px] uppercase tracking-widest"
+                  :class="slides[i].dark ? 'text-wine-950/60' : 'text-bone/60'"
                   >De trayectoria</span
                 >
               </div>
               <div>
-                <span class="block font-display text-3xl text-gold-400"
+                <span
+                  class="block font-display text-3xl"
+                  :class="slides[i].dark ? 'text-gold-600' : 'text-gold-400'"
                   >+300</span
                 >
-                <span class="text-[11px] uppercase tracking-widest text-bone/60"
+                <span
+                  class="text-[11px] uppercase tracking-widest"
+                  :class="slides[i].dark ? 'text-wine-950/60' : 'text-bone/60'"
                   >Fragancias</span
                 >
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- Signature: hero image framed as a bottle silhouette, with a "cap" and floating stat chips -->
-          <div class="relative reveal justify-self-center">
-            <div
-              class="w-14 h-16 bg-gold-400 rounded-t-md mx-auto relative z-20 shadow-lg"
-            ></div>
-            <div
-              class="relative -mt-2 w-[17rem] sm:w-80 md:w-96 rounded-t-[999px] rounded-b-3xl overflow-hidden border hairline shadow-2xl shadow-black/50"
-            >
-              <img
-                src="Images/Home/"
-                alt="Clienta feliz sosteniendo su fragancia Perfumas"
-                class="w-full h-[30rem] md:h-[36rem] object-cover"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-wine-950/70 via-transparent to-wine-950/20"
-              ></div>
-              <div class="absolute bottom-0 inset-x-0 text-center pb-6">
-                <span
-                  class="text-gold-400 text-[10px] uppercase tracking-[0.3em]"
-                  >Bogotá, Colombia — Est. 2015</span
-                >
-              </div>
-            </div>
-            <div
-              class="hidden md:block absolute top-10 -left-10 bg-paper/95 backdrop-blur rounded-sm px-5 py-4 shadow-xl border hairline"
-            >
-              <span class="block font-display text-2xl text-wine-900"
-                >10 horas</span
-              >
-              <span class="text-[10px] uppercase tracking-widest text-ink/60"
-                >Duración promedio</span
-              >
-            </div>
-            <div
-              class="hidden md:block absolute bottom-14 -right-10 bg-paper/95 backdrop-blur rounded-sm px-5 py-4 shadow-xl border hairline"
-            >
-              <span class="block font-display text-2xl text-wine-900"
-                >Base de aceite</span
-              >
-              <span class="text-[10px] uppercase tracking-widest text-ink/60"
-                >Adaptada a tu piel</span
-              >
-            </div>
-          </div>
+        <button
+          x-show="slides.length > 1"
+          @click="prev()"
+          class="absolute left-4 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full bg-wine-950/50 backdrop-blur-sm text-bone hover:text-gold-400 border hairline hidden sm:flex items-center justify-center"
+          aria-label="Slide anterior"
+        >
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button
+          x-show="slides.length > 1"
+          @click="next()"
+          class="absolute right-4 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full bg-wine-950/50 backdrop-blur-sm text-bone hover:text-gold-400 border hairline hidden sm:flex items-center justify-center"
+          aria-label="Slide siguiente"
+        >
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <div
+          x-show="slides.length > 1"
+          class="absolute bottom-6 inset-x-0 z-20 flex justify-center gap-2"
+        >
+          <template x-for="(s, idx) in slides" :key="idx">
+            <button
+              @click="i = idx"
+              class="h-2 rounded-full transition-all"
+              :class="idx === i ? (slides[i].dark ? 'w-8 bg-wine-950' : 'w-8 bg-gold-400') : (slides[i].dark ? 'w-2 bg-wine-950/30' : 'w-2 bg-bone/40')"
+              :aria-label="`Ir a slide ${idx + 1}`"
+            ></button>
+          </template>
         </div>
       </section>
 
@@ -558,6 +596,123 @@
         }
       </style>
 
+      <!-- ============ PROMOCIONES (carousel) ============ -->
+      <!-- Edit `promos` below: id = fragrance id from the catalog; the button opens /crear?fragrance=ID -->
+      <section
+        id="promociones"
+        class="bg-wine-900 py-20 lg:py-24"
+        x-data="{
+          i: 0,
+          perView: 1,
+          timer: null,
+          promos: [
+            { id: 'ess-100-H', title: 'Sauvage', house: 'Inspirado en Christian Dior', promo: '20% de descuento', img: 'https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/sauvage-caballero-01M158KQK7JSF5E62YF0SRH452.jpeg' },
+            { id: 'ess-79-M', title: 'Good Girl', house: 'Inspirado en Carolina Herrera', promo: '20% de descuento', img: 'https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/good-girl-dama-01M158AM33F3QTTK0RH27XD4VX.jpeg' },
+            { id: 'ess-20-H', title: 'Invictus', house: 'Inspirado en Paco Rabanne', promo: '20% de descuento', img: 'https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/invictus-caballero-01M158C6Q3ZR6YSAY4S0DZ0RRG.jpeg' },
+            { id: 'ess-25-M', title: 'La Vie Est Belle', house: 'Inspirado en Lancôme', promo: '20% de descuento', img: 'https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/la-vie-est-belle-dama-01M158DPB98XVKYYJ7SK5MSBM5.jpeg' },
+            { id: 'ess-30-H', title: 'One Million', house: 'Inspirado en Paco Rabanne', promo: '20% de descuento', img: 'https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/one-million-caballero-01M158GRZRMKNZ6APF91E5YYR1.jpeg' },
+          ],
+          max() { return Math.max(0, this.promos.length - this.perView) },
+          pages() { return Array.from({ length: this.max() + 1 }, (_, k) => k) },
+          updatePerView() {
+            const w = window.innerWidth
+            this.perView = w >= 1280 ? 3 : w >= 1024 ? 2 : 1
+            if (this.i > this.max()) this.i = this.max()
+          },
+          next() { this.i = this.i >= this.max() ? 0 : this.i + 1 },
+          prev() { this.i = this.i <= 0 ? this.max() : this.i - 1 },
+          start() { this.stop(); this.timer = setInterval(() => this.next(), 6000) },
+          stop() { clearInterval(this.timer) }
+        }"
+        x-init="updatePerView(); window.addEventListener('resize', () => updatePerView()); start()"
+        @mouseenter="stop()"
+        @mouseleave="start()"
+        aria-roledescription="carousel"
+        aria-label="Promociones actuales"
+      >
+        <div class="max-w-6xl mx-auto px-6 lg:px-10">
+          <p class="text-gold-400 uppercase tracking-[0.35em] text-xs mb-8 text-center">
+            Promociones en perfumes
+          </p>
+          <div class="relative">
+            <div class="overflow-hidden -mx-2 md:-mx-3">
+              <div
+                class="flex transition-transform duration-700 ease-out"
+                :style="`transform: translateX(-${i * (100 / perView)}%)`"
+              >
+                <template x-for="(p, idx) in promos" :key="idx">
+                  <article
+                    class="shrink-0 px-2 md:px-3"
+                    :style="`width: ${100 / perView}%`"
+                  >
+                    <div class="h-full flex flex-col overflow-hidden rounded-sm border hairline bg-wine-950/40">
+                      <div class="relative h-56 md:h-60 bg-paper">
+                        <img
+                          x-show="p.img"
+                          :src="p.img"
+                          :alt="p.title"
+                          class="absolute inset-0 w-full h-full object-contain p-5"
+                          loading="lazy"
+                        />
+                        <div
+                          x-show="!p.img"
+                          class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-ink/40"
+                        >
+                          <i class="fa-solid fa-image text-4xl"></i>
+                          <span class="text-[10px] uppercase tracking-[0.25em]">Foto no disponible</span>
+                        </div>
+                      </div>
+                      <div class="px-6 py-6 flex flex-col flex-1">
+                        <span
+                          class="inline-block self-start bg-gold-400 text-wine-950 text-[10px] font-bold uppercase tracking-[0.25em] px-3 py-1 rounded-sm mb-4"
+                          x-text="p.promo"
+                        ></span>
+                        <h2
+                          class="font-display text-2xl text-bone leading-tight mb-2"
+                          x-text="p.title"
+                        ></h2>
+                        <p class="text-bone/60 text-sm mb-6" x-text="p.house"></p>
+                        <a
+                          :href="`/crear?fragrance=${p.id}`"
+                          class="mt-auto inline-flex items-center justify-center gap-3 bg-gold-400 hover:bg-gold-100 text-wine-950 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] rounded-sm transition-colors"
+                        >
+                          <span>Elegir esta fragancia</span>
+                          <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </template>
+              </div>
+            </div>
+            <button
+              @click="prev()"
+              class="absolute -left-1 lg:-left-4 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-wine-950/70 text-bone hover:text-gold-400 border hairline"
+              aria-label="Promoción anterior"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button
+              @click="next()"
+              class="absolute -right-1 lg:-right-4 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-wine-950/70 text-bone hover:text-gold-400 border hairline"
+              aria-label="Siguiente promoción"
+            >
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+          <div class="flex justify-center gap-2 mt-6">
+            <template x-for="idx in pages()" :key="idx">
+              <button
+                @click="i = idx"
+                class="h-2 rounded-full transition-all"
+                :class="idx === i ? 'w-8 bg-gold-400' : 'w-2 bg-bone/30'"
+                :aria-label="`Ir a página ${idx + 1} de promociones`"
+              ></button>
+            </template>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ LA DIFERENCIA PERFUMAS (cost + philosophy) ============ -->
       <section class="bg-paper py-28 lg:py-36">
         <div class="max-w-7xl mx-auto px-6 lg:px-10">
@@ -571,21 +726,12 @@
               >
                 El lujo de hoy
               </h2>
-              <p class="text-ink/70 text-lg leading-relaxed mb-6">
-                "Antes, disfrutar de un perfume de alta gama era un privilegio
-                reservado para unos pocos. Hoy, el mundo ha cambiado y oler
-                increíble ya no cuesta una fortuna."
+              <p class="font-display italic text-2xl text-wine-950/80 leading-snug mb-8">
+                "Hoy, oler increíble ya no cuesta una fortuna."
               </p>
-              <p class="text-ink/70 text-lg leading-relaxed">
-                Desde 2015, aprovechando la industria legal de perfumes de
-                equivalencia o réplicas, hemos seleccionado las mejores
-                fragancias de nuestros proveedores para preparar tus perfumes
-                favoritos a precios comodos
-              </p>
-              <p class="text-ink/70 text-lg leading-relaxed">
-                Esta técnica garantiza una mayor perdurabilidad y se adapta al
-                pH de tu piel, asegurando que el aroma te acompañe durante todo
-                el día"
+              <p class="text-ink/60 text-base leading-relaxed max-w-md">
+                Desde 2015 preparamos perfumes de equivalencia con las mejores
+                esencias, en base de aceite y a precios cómodos.
               </p>
             </div>
 
@@ -597,8 +743,8 @@
                   >Base de aceite</span
                 >
                 <span
-                  class="text-xs text-bone/60 uppercase tracking-widest leading-relaxed"
-                  >Mayor fijación y perdurabilidad, ajustada a tu piel.</span
+                  class="text-sm text-bone/60 leading-relaxed"
+                  >Mayor fijación y perdurabilidad.</span
                 >
               </div>
               <div
@@ -608,9 +754,8 @@
                   >3–5 min</span
                 >
                 <span
-                  class="text-xs text-bone/60 uppercase tracking-widest leading-relaxed"
-                  >Tiempo promedio en el que preparamos tu fragancia al
-                  instante.</span
+                  class="text-sm text-bone/60 leading-relaxed"
+                  >Tu fragancia, preparada al instante.</span
                 >
               </div>
               <div
@@ -620,9 +765,8 @@
                   >Ahorro inteligente
                 </span>
                 <span
-                  class="text-xs text-bone/60 uppercase tracking-widest leading-relaxed"
-                  >El lujo de llevar tus aromas favoritos, sin pagar de
-                  más.</span
+                  class="text-sm text-bone/60 leading-relaxed"
+                  >Tus aromas favoritos, sin pagar de más.</span
                 >
               </div>
             </div>
@@ -638,7 +782,7 @@
               Cómo se compone una fragancia
             </p>
             <h2 class="font-display text-4xl md:text-5xl text-bone">
-              La anatomía de un aroma Perfumas
+              La vida de un perfume
             </h2>
           </div>
 
@@ -772,60 +916,22 @@
               </div>
             </a>
             <a
-              href="/tienda/accesorios"
-              class="label-card group relative bg-white rounded-sm overflow-hidden border hairline reveal"
-              style="transition-delay: 0.15s"
-            >
-              <div class="aspect-[4/5] overflow-hidden">
-                <img
-                  src="Images/Catalogue/"
-                  alt="Bisutería"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-              <div class="p-6 flex items-center justify-between">
-                <h3 class="font-display text-xl text-wine-950">Bisutería</h3>
-                <span
-                  class="w-8 h-px bg-gold-600 group-hover:w-12 transition-all"
-                ></span>
-              </div>
-            </a>
-            <a
-              href="/tienda/accesorios"
-              class="label-card group relative bg-white rounded-sm overflow-hidden border hairline reveal"
-              style="transition-delay: 0.2s"
-            >
-              <div class="aspect-[4/5] overflow-hidden">
-                <img
-                  src="Images/Catalogue/"
-                  alt="Accesorios"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-              <div class="p-6 flex items-center justify-between">
-                <h3 class="font-display text-xl text-wine-950">Accesorios</h3>
-                <span
-                  class="w-8 h-px bg-gold-600 group-hover:w-12 transition-all"
-                ></span>
-              </div>
-            </a>
-            <a
               href="/crear"
               class="label-card group relative bg-wine-950 rounded-sm overflow-hidden border hairline reveal flex flex-col items-center justify-center text-center p-10 gap-4"
               style="transition-delay: 0.25s"
             >
               <i class="fa-solid fa-flask text-gold-400 text-3xl"></i>
-              <h3 class="font-display text-xl text-bone">Crear fragancia</h3>
+              <h3 class="font-display text-xl text-bone">Elige tu fragancia</h3>
               <span
                 class="text-gold-400 text-[10px] uppercase tracking-[0.25em]"
-                >Personaliza online</span
+                >Tienda online</span
               >
             </a>
           </div>
 
           <div class="text-center mt-14 reveal">
             <a
-              href="/tienda"
+              href="/tienda/perfumeria"
               class="inline-flex items-center gap-3 border border-wine-900 hover:bg-wine-950 hover:text-bone text-wine-950 px-8 py-4 text-sm uppercase tracking-[0.16em] rounded-sm transition-colors"
             >
               Ir a la tienda
@@ -943,7 +1049,7 @@
           </div>
           <div class="reveal" style="transition-delay: 0.05s">
             <span class="block font-display text-4xl text-wine-950 mb-2"
-              >10+</span
+              >+11</span
             >
             <span class="text-[11px] uppercase tracking-widest text-ink/50"
               >Años de experiencia</span
@@ -1153,7 +1259,7 @@
           </div>
         </div>
       </section>
-      <!-- ============ COMING SOON / NEWSLETTER ============ -->
+      <!-- ============ CTA FINAL ============ -->
       <section id="soon" class="bg-wine-950 py-24 relative overflow-hidden">
         <div
           class="absolute inset-0 opacity-30"
@@ -1169,50 +1275,33 @@
           class="max-w-3xl mx-auto px-6 lg:px-10 text-center relative reveal"
         >
           <p class="text-gold-400 uppercase tracking-[0.3em] text-xs mb-4">
-            El futuro de Perfumas
+            Perfumas online
           </p>
           <h2 class="font-display text-4xl md:text-5xl text-bone mb-6">
-            Muy pronto: compra en línea
+            Tu fragancia te espera
           </h2>
           <p class="text-bone/65 mb-10 max-w-xl mx-auto">
-            Estamos construyendo una tienda en línea para que encuentres,
-            personalices y recibas tu fragancia favorita sin salir de casa. Sé
-            el primero en saberlo.
+            Elige tu fragancia, elige tu envase y recíbela en la puerta
+            de tu casa. Envíos a toda Colombia.
           </p>
-
-          <form
-            x-data="{ sent:false, email:'' }"
-            @submit.prevent="sent = true"
-            class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
-          >
-            <label for="newsletter-email" class="sr-only"
-              >Correo electrónico</label
+          <div class="flex flex-wrap justify-center gap-4">
+            <a
+              href="/crear"
+              class="inline-flex items-center gap-3 bg-gold-400 hover:bg-gold-100 text-wine-950 px-8 py-4 text-sm font-semibold uppercase tracking-[0.16em] rounded-sm transition-colors"
             >
-            <input
-              x-show="!sent"
-              id="newsletter-email"
-              type="email"
-              x-model="email"
-              required
-              placeholder="tu@correo.com"
-              class="flex-1 bg-wine-900 border hairline text-bone placeholder:text-bone/40 rounded-sm px-5 py-3.5 focus:outline-none focus:ring-2 focus:ring-gold-400"
-            />
-            <button
-              x-show="!sent"
-              type="submit"
-              class="bg-gold-400 hover:bg-gold-100 text-wine-950 font-semibold text-sm uppercase tracking-widest px-7 py-3.5 rounded-sm transition-colors"
+              Ver catálogo
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a
+              href="https://wa.me/573503370279"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-3 border hairline hover:border-gold-400 text-bone hover:text-gold-400 px-8 py-4 text-sm uppercase tracking-[0.16em] rounded-sm transition-colors"
             >
-              Notificarme
-            </button>
-            <p
-              x-show="sent"
-              x-cloak
-              class="text-gold-400 font-display text-lg py-3"
-            >
-              Gracias — te avisaremos apenas abramos la tienda.
-            </p>
-          </form>
-          <!-- Nota para desarrollo: conectar este formulario a un servicio de correo (Mailchimp, ConvertKit, etc.) o a un backend propio antes de producción. -->
+              Escríbenos
+              <i class="fa-brands fa-whatsapp text-xs"></i>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -1316,7 +1405,7 @@
                 />
               </a>
               <a
-                href="/tienda"
+                href="/tienda/perfumeria"
                 class="font-display text-2xl text-gold-400 tracking-wide hover:text-gold-100 transition-colors"
                 >Perfumas</a
               >
@@ -1367,7 +1456,7 @@
                 >
               </li>
               <li>
-                <a href="/tienda" class="hover:text-gold-400 transition-colors"
+                <a href="/tienda/perfumeria" class="hover:text-gold-400 transition-colors"
                   >Tienda</a
                 >
               </li>

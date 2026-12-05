@@ -11,7 +11,7 @@
   # After DNS: https://tienda.perfumas.com.co
   # Or temporarily: https://your-project.vercel.app
   # Change this host to your Vercel URL until tienda.perfumas.com.co DNS is live.
-  RewriteCond %{REQUEST_URI} ^/(tienda|crear|carrito|checkout|producto|mayoristas|cuenta|api|_next)(/|$)
+  RewriteCond %{REQUEST_URI} ^/(tienda|crear|carrito|checkout|producto|cuenta|regalos|faq|auth|api|_next)(/|$)
   RewriteRule ^(.*)$ https://tienda.perfumas.com.co/$1 [R=302,L,NE,QSA]
 
   # Prefer index.html for directory requests

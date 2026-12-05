@@ -16,7 +16,7 @@ if (Test-Path $out) {
 }
 New-Item -ItemType Directory -Path $out | Out-Null
 
-$copyNames = @("index.html", "HTML", "Images", ".htaccess", "shop-config.js")
+$copyNames = @("index.html", "HTML", "Images", "fragrances", "departamentos", "perfumas-crown.png", ".htaccess", "shop-config.js")
 foreach ($name in $copyNames) {
   $src = Join-Path $root $name
   if (-not (Test-Path $src)) {
