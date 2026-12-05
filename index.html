@@ -442,7 +442,7 @@
             <img
               :src="s.img"
               :alt="s.eyebrow"
-              class="absolute inset-x-0 bottom-0 w-full object-cover"
+              :class="(s.banner ? 'hidden md:block ' : '') + 'absolute inset-x-0 bottom-0 w-full object-cover'"
               :style="`top: ${s.banner ? '130px' : '0'}; object-position: ${s.banner ? 'center top' : s.pos}`"
             />
             <div
@@ -470,6 +470,11 @@
               :class="slides[i].dark ? 'text-wine-950' : 'text-bone'"
               x-html="slides[i].title"
             ></h1>
+            <img
+              :src="slides[i].img"
+              :alt="slides[i].eyebrow"
+              class="block md:hidden w-full aspect-[4/3] object-cover object-right mb-8"
+            />
             <p
               class="text-lg max-w-lg mb-10 leading-relaxed"
               :class="slides[i].dark ? 'text-wine-950/75' : 'text-bone/70'"
