@@ -43,7 +43,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
       rel="stylesheet"
     />
 
@@ -72,8 +72,8 @@
               },
             },
             fontFamily: {
-              display: ['"Fraunces"', "serif"],
-              sans: ['"Work Sans"', "sans-serif"],
+              display: ['"Poppins"', "sans-serif"],
+              sans: ['"Poppins"', "sans-serif"],
             },
           },
         },
@@ -126,12 +126,12 @@
         scroll-behavior: smooth;
       }
       body {
-        font-family: "Work Sans", sans-serif;
+        font-family: "Poppins", sans-serif;
         background: #ffffff;
         color: #0a0a0a;
       }
       .font-display {
-        font-family: "Fraunces", serif;
+        font-family: "Poppins", sans-serif;
       }
       ::selection {
         background: #caa969;
@@ -228,13 +228,13 @@
     <header
       x-data="{ scrolled:false }"
       @scroll.window="scrolled = window.scrollY > 24"
-      :class="scrolled ? 'bg-wine-950/95 backdrop-blur-md py-3 shadow-lg shadow-black/30' : 'bg-transparent py-6'"
+      :class="scrolled ? 'bg-wine-950/95 backdrop-blur-md py-3 shadow-lg shadow-black/30' : 'bg-wine-950/95 backdrop-blur-md py-6'"
       class="fixed inset-x-0 top-0 z-50 transition-all duration-500"
     >
       <div
-        class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between gap-4"
+        class="max-w-7xl mx-auto px-6 lg:px-10 flex items-end justify-between gap-4"
       >
-        <span class="flex shrink-0 items-center gap-2.5">
+        <span class="flex shrink-0 flex-col items-center gap-0">
           <a
             href="/"
             class="shrink-0 transition-opacity hover:opacity-80"
@@ -244,28 +244,29 @@
             <img
               src="/perfumas-crown.png"
               alt=""
-              class="h-7 w-auto"
+              class="h-[70px] w-auto -mb-3.5"
               aria-hidden="true"
             />
           </a>
           <a
             href="/"
-            class="font-display text-xl md:text-2xl text-gold-400 tracking-wide hover:text-gold-100 transition-colors"
-            >Perfumas</a
+            class="font-display text-xl md:text-2xl leading-none text-gold-400 tracking-[0.15em] uppercase hover:text-gold-100 transition-colors"
+            >PERFUMAS</a
           >
+        <span class="block text-[9px] leading-none tracking-[0.25em] uppercase text-bone mt-1">calidad a su alcance</span>
         </span>
 
         <nav class="hidden xl:flex flex-1 items-center justify-center gap-1 text-[11px] uppercase tracking-[0.16em] whitespace-nowrap">
-          <a href="/" class="rounded-sm px-2.5 py-2 text-bone/60 hover:text-gold-400 transition-colors">Inicio</a>
-          <a href="/crear" class="rounded-sm px-2.5 py-2 text-bone/60 hover:text-gold-400 transition-colors">Catálogo</a>
-          <a href="/tienda/insumos" class="rounded-sm px-2.5 py-2 text-bone/60 hover:text-gold-400 transition-colors">Insumos</a>
-          <a href="/tienda/hogar" class="rounded-sm px-2.5 py-2 text-bone/60 hover:text-gold-400 transition-colors">Cuidado</a>
-          <a href="/regalos" class="rounded-sm px-2.5 py-2 text-bone/60 hover:text-gold-400 transition-colors">Regalos</a>
-          <a href="/HTML/about-us.html" class="rounded-sm px-2.5 py-2 text-bone/60 hover:text-gold-400 transition-colors">Nosotros</a>
-          <a href="/HTML/blog.html" class="rounded-sm px-2.5 py-2 text-bone/60 hover:text-gold-400 transition-colors">Blog</a>
+          <a href="/" class="rounded-sm px-2.5 text-bone/60 hover:text-gold-400 transition-colors">Inicio</a>
+          <a href="/crear" class="rounded-sm px-2.5 text-bone/60 hover:text-gold-400 transition-colors">Catálogo</a>
+          <a href="/tienda/insumos" class="rounded-sm px-2.5 text-bone/60 hover:text-gold-400 transition-colors">Insumos</a>
+          <a href="/tienda/hogar" class="rounded-sm px-2.5 text-bone/60 hover:text-gold-400 transition-colors">Cuidado</a>
+          <a href="/regalos" class="rounded-sm px-2.5 text-bone/60 hover:text-gold-400 transition-colors">Regalos</a>
+          <a href="/HTML/about-us.html" class="rounded-sm px-2.5 text-bone/60 hover:text-gold-400 transition-colors">Nosotros</a>
+          <a href="/HTML/blog.html" class="rounded-sm px-2.5 text-bone/60 hover:text-gold-400 transition-colors">Blog</a>
         </nav>
 
-        <div class="hidden xl:flex shrink-0 items-center gap-4">
+        <div class="hidden xl:flex shrink-0 items-end gap-4">
           <a href="/carrito" class="text-bone hover:text-gold-400 text-lg transition-colors" aria-label="Carrito"><i class="fa-solid fa-bag-shopping"></i></a>
           <a href="/cuenta/registro" class="text-xs tracking-widest text-bone/60 hover:text-gold-400 whitespace-nowrap">Crear cuenta</a>
           <a href="/cuenta/login" class="text-xs tracking-widest text-gold-400 hover:text-gold-100 whitespace-nowrap">Iniciar sesión</a>
@@ -273,7 +274,7 @@
 
         <button
           @click="mobileOpen=true"
-          class="xl:hidden text-bone text-2xl"
+          class="xl:hidden text-bone text-2xl translate-y-1"
           aria-label="Abrir menú"
         >
           <i class="fa-solid fa-bars"></i>
@@ -291,10 +292,10 @@
       x-transition:leave="transition ease-in duration-200"
       x-transition:leave-start="opacity-100"
       x-transition:leave-end="opacity-0"
-      class="fixed inset-0 z-[100] bg-wine-950/98 backdrop-blur-lg flex flex-col"
+      class="fixed inset-0 z-[100] bg-wine-950 flex flex-col"
     >
-      <div class="flex justify-between items-center px-6 py-6">
-        <span class="flex items-center gap-2.5">
+      <div class="flex justify-between items-end px-6 py-6">
+        <span class="flex flex-col items-center gap-0">
           <a
             href="/"
             class="shrink-0 transition-opacity hover:opacity-80"
@@ -305,16 +306,17 @@
             <img
               src="/perfumas-crown.png"
               alt=""
-              class="h-7 w-auto"
+              class="h-[70px] w-auto -mb-3.5"
               aria-hidden="true"
             />
           </a>
           <a
             href="/"
-            class="font-display text-xl text-gold-400 tracking-wide hover:text-gold-100 transition-colors"
+            class="font-display text-xl leading-none text-gold-400 tracking-[0.15em] uppercase hover:text-gold-100 transition-colors"
             @click="mobileOpen=false"
-            >Perfumas</a
+            >PERFUMAS</a
           >
+        <span class="block text-[9px] leading-none tracking-[0.25em] uppercase text-bone mt-1">calidad a su alcance</span>
         </span>
         <button
           @click="mobileOpen=false"
@@ -327,20 +329,20 @@
       <nav
         class="flex-1 flex flex-col items-center justify-center gap-7 font-display text-2xl text-bone"
       >
-        <a @click="mobileOpen=false" href="/">Inicio</a>
-        <a @click="mobileOpen=false" href="/crear">Catálogo</a>
-        <a @click="mobileOpen=false" href="/tienda/insumos">Insumos</a>
-        <a @click="mobileOpen=false" href="/tienda/hogar">Cuidado</a>
-        <a @click="mobileOpen=false" href="/regalos">Regalos</a>
-        <a @click="mobileOpen=false" href="/HTML/about-us.html">Nosotros</a>
-        <a @click="mobileOpen=false" href="/HTML/blog.html">Blog</a>
-        <a @click="mobileOpen=false" href="/carrito">Carrito</a>
-        <a @click="mobileOpen=false" href="/cuenta/login">Iniciar sesión</a>
+        <a @click="mobileOpen=false" href="/" class="flex items-center gap-3"><i class="fa-solid fa-house text-gold-400 text-base"></i>Inicio</a>
+        <a @click="mobileOpen=false" href="/crear" class="flex items-center gap-3"><i class="fa-solid fa-spray-can-sparkles text-gold-400 text-base"></i>Catálogo</a>
+        <a @click="mobileOpen=false" href="/tienda/insumos" class="flex items-center gap-3"><i class="fa-solid fa-flask text-gold-400 text-base"></i>Insumos</a>
+        <a @click="mobileOpen=false" href="/tienda/hogar" class="flex items-center gap-3"><i class="fa-solid fa-pump-soap text-gold-400 text-base"></i>Cuidado</a>
+        <a @click="mobileOpen=false" href="/regalos" class="flex items-center gap-3"><i class="fa-solid fa-gift text-gold-400 text-base"></i>Regalos</a>
+        <a @click="mobileOpen=false" href="/HTML/about-us.html" class="flex items-center gap-3"><i class="fa-solid fa-users text-gold-400 text-base"></i>Nosotros</a>
+        <a @click="mobileOpen=false" href="/HTML/blog.html" class="flex items-center gap-3"><i class="fa-solid fa-newspaper text-gold-400 text-base"></i>Blog</a>
+        <a @click="mobileOpen=false" href="/carrito" class="flex items-center gap-3"><i class="fa-solid fa-bag-shopping text-gold-400 text-base"></i>Carrito</a>
+        <a @click="mobileOpen=false" href="/cuenta/login" class="flex items-center gap-3"><i class="fa-solid fa-user text-gold-400 text-base"></i>Iniciar sesión</a>
         <a
           @click="mobileOpen=false"
           href="/crear"
           class="mt-2 bg-gold-400 text-wine-950 px-8 py-3 text-sm uppercase tracking-widest rounded-sm"
-          >Crear fragancia</a
+          ><i class="fa-solid fa-bag-shopping mr-2"></i>Comprar</a
         >
         <a
           href="https://wa.me/573503370279"
@@ -608,8 +610,8 @@
               </a>
               <a
                 href="/crear"
-                class="font-display text-2xl text-gold-400 tracking-wide hover:text-gold-100 transition-colors"
-                >Perfumas</a
+                class="font-display text-2xl text-gold-400 tracking-[0.15em] uppercase hover:text-gold-100 transition-colors"
+                >PERFUMAS</a
               >
             </span>
             <p class="text-bone/60 text-sm leading-relaxed">
@@ -762,7 +764,7 @@
       href="https://wa.me/573503370279"
       target="_blank"
       rel="noopener noreferrer"
-      class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gold-400 text-wine-950 flex items-center justify-center text-2xl shadow-2xl pulse-ring hover:bg-gold-100 transition-colors"
+      class="fixed bottom-20 lg:bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gold-400 text-wine-950 flex items-center justify-center text-2xl shadow-2xl pulse-ring hover:bg-gold-100 transition-colors"
       aria-label="Escríbenos por WhatsApp"
     >
       <i class="fa-brands fa-whatsapp"></i>
