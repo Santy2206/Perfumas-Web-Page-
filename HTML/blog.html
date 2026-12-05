@@ -228,7 +228,7 @@
     <header
       x-data="{ scrolled:false }"
       @scroll.window="scrolled = window.scrollY > 24"
-      :class="scrolled ? 'bg-wine-950/95 backdrop-blur-md py-3 shadow-lg shadow-black/30' : 'bg-wine-950/95 backdrop-blur-md py-6'"
+      :class="scrolled ? 'bg-wine-950/95 backdrop-blur-md py-3 shadow-lg shadow-black/30' : 'bg-wine-950/95 backdrop-blur-md py-2 md:py-6'"
       class="fixed inset-x-0 top-0 z-50 transition-all duration-500"
     >
       <div
@@ -244,16 +244,16 @@
             <img
               src="/perfumas-crown.png"
               alt=""
-              class="h-[70px] w-auto -mb-3.5"
+              class="h-[60px] md:h-[70px] w-auto -mb-2 md:-mb-3.5"
               aria-hidden="true"
             />
           </a>
           <a
             href="/"
-            class="font-display text-xl md:text-2xl leading-none text-gold-400 tracking-[0.15em] uppercase hover:text-gold-100 transition-colors"
+            class="font-display text-base md:text-2xl leading-none text-gold-400 tracking-[0.15em] uppercase hover:text-gold-100 transition-colors"
             >PERFUMAS</a
           >
-        <span class="block text-[9px] leading-none tracking-[0.25em] uppercase text-bone mt-1">calidad a su alcance</span>
+        <span class="hidden md:block text-[8px] md:text-[9px] leading-none tracking-[0.25em] uppercase text-bone mt-0.5">calidad a su alcance</span>
         </span>
 
         <nav class="hidden xl:flex flex-1 items-center justify-center gap-1 text-[11px] uppercase tracking-[0.16em] whitespace-nowrap">
@@ -286,6 +286,7 @@
     <div
       x-cloak
       x-show="mobileOpen"
+      @click.self="mobileOpen=false"
       x-transition:enter="transition ease-out duration-300"
       x-transition:enter-start="opacity-0"
       x-transition:enter-end="opacity-100"
@@ -294,7 +295,7 @@
       x-transition:leave-end="opacity-0"
       class="fixed inset-0 z-[100] bg-wine-950 flex flex-col"
     >
-      <div class="flex justify-between items-end px-6 py-6">
+      <div class="flex justify-between items-end px-6 py-4">
         <span class="flex flex-col items-center gap-0">
           <a
             href="/"
@@ -306,7 +307,7 @@
             <img
               src="/perfumas-crown.png"
               alt=""
-              class="h-[70px] w-auto -mb-3.5"
+              class="h-[60px] md:h-[70px] w-auto -mb-2 md:-mb-3.5"
               aria-hidden="true"
             />
           </a>
@@ -316,7 +317,7 @@
             @click="mobileOpen=false"
             >PERFUMAS</a
           >
-        <span class="block text-[9px] leading-none tracking-[0.25em] uppercase text-bone mt-1">calidad a su alcance</span>
+        <span class="hidden md:block text-[8px] md:text-[9px] leading-none tracking-[0.25em] uppercase text-bone mt-0.5">calidad a su alcance</span>
         </span>
         <button
           @click="mobileOpen=false"
@@ -327,27 +328,28 @@
         </button>
       </div>
       <nav
-        class="flex-1 flex flex-col items-center justify-center gap-7 font-display text-2xl text-bone"
+        @click.self="mobileOpen=false"
+        class="flex-1 flex flex-col items-center justify-center gap-3.5 font-display text-lg md:text-2xl text-bone"
       >
-        <a @click="mobileOpen=false" href="/" class="flex items-center gap-3"><i class="fa-solid fa-house text-gold-400 text-base"></i>Inicio</a>
-        <a @click="mobileOpen=false" href="/crear" class="flex items-center gap-3"><i class="fa-solid fa-spray-can-sparkles text-gold-400 text-base"></i>Catálogo</a>
-        <a @click="mobileOpen=false" href="/tienda/insumos" class="flex items-center gap-3"><i class="fa-solid fa-flask text-gold-400 text-base"></i>Insumos</a>
-        <a @click="mobileOpen=false" href="/tienda/hogar" class="flex items-center gap-3"><i class="fa-solid fa-pump-soap text-gold-400 text-base"></i>Cuidado</a>
-        <a @click="mobileOpen=false" href="/regalos" class="flex items-center gap-3"><i class="fa-solid fa-gift text-gold-400 text-base"></i>Regalos</a>
-        <a @click="mobileOpen=false" href="/HTML/about-us.html" class="flex items-center gap-3"><i class="fa-solid fa-users text-gold-400 text-base"></i>Nosotros</a>
-        <a @click="mobileOpen=false" href="/HTML/blog.html" class="flex items-center gap-3"><i class="fa-solid fa-newspaper text-gold-400 text-base"></i>Blog</a>
-        <a @click="mobileOpen=false" href="/carrito" class="flex items-center gap-3"><i class="fa-solid fa-bag-shopping text-gold-400 text-base"></i>Carrito</a>
-        <a @click="mobileOpen=false" href="/cuenta/login" class="flex items-center gap-3"><i class="fa-solid fa-user text-gold-400 text-base"></i>Iniciar sesión</a>
+        <a @click="mobileOpen=false" href="/" class="flex items-center gap-3"><i class="fa-solid fa-house text-gold-400 text-base w-5 text-center"></i>Inicio</a>
+        <a @click="mobileOpen=false" href="/crear" class="flex items-center gap-3"><i class="fa-solid fa-spray-can-sparkles text-gold-400 text-base w-5 text-center"></i>Catálogo</a>
+        <a @click="mobileOpen=false" href="/tienda/insumos" class="flex items-center gap-3"><i class="fa-solid fa-flask text-gold-400 text-base w-5 text-center"></i>Insumos</a>
+        <a @click="mobileOpen=false" href="/tienda/hogar" class="flex items-center gap-3"><i class="fa-solid fa-pump-soap text-gold-400 text-base w-5 text-center"></i>Cuidado</a>
+        <a @click="mobileOpen=false" href="/regalos" class="flex items-center gap-3"><i class="fa-solid fa-gift text-gold-400 text-base w-5 text-center"></i>Regalos</a>
+        <a @click="mobileOpen=false" href="/HTML/about-us.html" class="flex items-center gap-3"><i class="fa-solid fa-users text-gold-400 text-base w-5 text-center"></i>Nosotros</a>
+        <a @click="mobileOpen=false" href="/HTML/blog.html" class="flex items-center gap-3"><i class="fa-solid fa-newspaper text-gold-400 text-base w-5 text-center"></i>Blog</a>
+        <a @click="mobileOpen=false" href="/carrito" class="flex items-center gap-3"><i class="fa-solid fa-bag-shopping text-gold-400 text-base w-5 text-center"></i>Carrito</a>
+        <a @click="mobileOpen=false" href="/cuenta/login" class="flex items-center gap-3"><i class="fa-solid fa-user text-gold-400 text-base w-5 text-center"></i>Iniciar sesión</a>
         <a
           @click="mobileOpen=false"
           href="/crear"
-          class="mt-2 bg-gold-400 text-wine-950 px-8 py-3 text-sm uppercase tracking-widest rounded-sm"
+          class="mt-1 bg-gold-400 text-wine-950 px-6 py-2.5 text-xs uppercase tracking-widest rounded-sm"
           ><i class="fa-solid fa-bag-shopping mr-2"></i>Comprar</a
         >
         <a
           href="https://wa.me/573503370279"
           target="_blank"
-          class="border hairline text-bone px-8 py-3 text-sm uppercase tracking-widest rounded-sm"
+          class="border hairline text-bone px-6 py-2.5 text-xs uppercase tracking-widest rounded-sm"
           >Escríbenos</a
         >
       </nav>
