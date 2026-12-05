@@ -254,7 +254,7 @@
 
         <button
           @click="mobileOpen=true"
-          class="xl:hidden text-bone text-2xl"
+          class="xl:hidden text-bone text-2xl translate-y-1"
           aria-label="Abrir menú"
         >
           <i class="fa-solid fa-bars"></i>
@@ -272,7 +272,7 @@
       x-transition:leave="transition ease-in duration-200"
       x-transition:leave-start="opacity-100"
       x-transition:leave-end="opacity-0"
-      class="fixed inset-0 z-[100] bg-wine-950/98 backdrop-blur-lg flex flex-col"
+      class="fixed inset-0 z-[100] bg-wine-950 flex flex-col"
     >
       <div class="flex justify-between items-end px-6 py-6">
         <span class="flex flex-col items-center gap-0">
@@ -309,20 +309,20 @@
       <nav
         class="flex-1 flex flex-col items-center justify-center gap-7 font-display text-2xl text-bone"
       >
-        <a @click="mobileOpen=false" href="/">Inicio</a>
-        <a @click="mobileOpen=false" href="/crear">Catálogo</a>
-        <a @click="mobileOpen=false" href="/tienda/insumos">Insumos</a>
-        <a @click="mobileOpen=false" href="/tienda/hogar">Cuidado</a>
-        <a @click="mobileOpen=false" href="/regalos">Regalos</a>
-        <a @click="mobileOpen=false" href="/HTML/about-us.html">Nosotros</a>
-        <a @click="mobileOpen=false" href="/HTML/blog.html">Blog</a>
-        <a @click="mobileOpen=false" href="/carrito">Carrito</a>
-        <a @click="mobileOpen=false" href="/cuenta/login">Iniciar sesión</a>
+        <a @click="mobileOpen=false" href="/" class="flex items-center gap-3"><i class="fa-solid fa-house text-gold-400 text-base"></i>Inicio</a>
+        <a @click="mobileOpen=false" href="/crear" class="flex items-center gap-3"><i class="fa-solid fa-spray-can-sparkles text-gold-400 text-base"></i>Catálogo</a>
+        <a @click="mobileOpen=false" href="/tienda/insumos" class="flex items-center gap-3"><i class="fa-solid fa-flask text-gold-400 text-base"></i>Insumos</a>
+        <a @click="mobileOpen=false" href="/tienda/hogar" class="flex items-center gap-3"><i class="fa-solid fa-pump-soap text-gold-400 text-base"></i>Cuidado</a>
+        <a @click="mobileOpen=false" href="/regalos" class="flex items-center gap-3"><i class="fa-solid fa-gift text-gold-400 text-base"></i>Regalos</a>
+        <a @click="mobileOpen=false" href="/HTML/about-us.html" class="flex items-center gap-3"><i class="fa-solid fa-users text-gold-400 text-base"></i>Nosotros</a>
+        <a @click="mobileOpen=false" href="/HTML/blog.html" class="flex items-center gap-3"><i class="fa-solid fa-newspaper text-gold-400 text-base"></i>Blog</a>
+        <a @click="mobileOpen=false" href="/carrito" class="flex items-center gap-3"><i class="fa-solid fa-bag-shopping text-gold-400 text-base"></i>Carrito</a>
+        <a @click="mobileOpen=false" href="/cuenta/login" class="flex items-center gap-3"><i class="fa-solid fa-user text-gold-400 text-base"></i>Iniciar sesión</a>
         <a
           @click="mobileOpen=false"
           href="/crear"
           class="mt-2 bg-gold-400 text-wine-950 px-8 py-3 text-sm uppercase tracking-widest rounded-sm"
-          >Crear fragancia</a
+          ><i class="fa-solid fa-bag-shopping mr-2"></i>Comprar</a
         >
         <a
           href="https://wa.me/573503370279"
@@ -683,7 +683,7 @@
       href="https://wa.me/573503370279"
       target="_blank"
       rel="noopener noreferrer"
-      class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gold-400 text-wine-950 flex items-center justify-center text-2xl shadow-2xl pulse-ring hover:bg-gold-100 transition-colors"
+      class="fixed bottom-20 lg:bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gold-400 text-wine-950 flex items-center justify-center text-2xl shadow-2xl pulse-ring hover:bg-gold-100 transition-colors"
       aria-label="Escríbenos por WhatsApp"
     >
       <i class="fa-brands fa-whatsapp"></i>
