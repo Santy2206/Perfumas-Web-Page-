@@ -236,6 +236,22 @@
         border-bottom: 1px solid rgba(202, 169, 105, 0.6);
         border-right: 1px solid rgba(202, 169, 105, 0.6);
       }
+
+      /* Global scale-down on all screen sizes.
+         The header gets a counter-zoom so it keeps its original size. */
+      body {
+        zoom: 0.75;
+        background: #0a0a0a;
+      }
+      header {
+        position: sticky !important;
+        zoom: 1.15;
+      }
+      @media (max-width: 767px) {
+        main > section:first-child {
+          padding-top: 2.5rem !important;
+        }
+      }
     </style>
   </head>
 
@@ -250,8 +266,8 @@
     <header
       x-data="{ scrolled:false }"
       @scroll.window="scrolled = window.scrollY > 24"
-      :class="(scrolled ? 'bg-wine-950/95 backdrop-blur-md py-3 shadow-lg shadow-black/30' : 'bg-wine-950/95 backdrop-blur-md py-2 md:py-6')"
-      class="fixed inset-x-0 top-0 z-50 transition-all duration-500"
+      :class="scrolled ? 'py-1 shadow-lg shadow-black/30' : 'py-1.5 md:py-2'"
+      class="fixed inset-x-0 top-0 z-50 bg-wine-950/95 backdrop-blur-md transition-all duration-500"
     >
       <div
         class="max-w-7xl mx-auto px-6 lg:px-10 flex items-end justify-between gap-4"
@@ -266,7 +282,7 @@
             <img
               src="/perfumas-crown.png"
               alt=""
-              class="h-[60px] md:h-[70px] w-auto -mb-2 md:-mb-3.5"
+              class="h-[48px] md:h-[56px] w-auto -mb-2 md:-mb-3.5"
               aria-hidden="true"
             />
           </a>
@@ -443,7 +459,7 @@
               :src="s.img"
               :alt="s.eyebrow"
               :class="(s.banner ? 'hidden md:block ' : '') + 'absolute inset-x-0 bottom-0 w-full object-cover'"
-              :style="`top: ${s.banner ? '130px' : '0'}; object-position: ${s.banner ? 'center top' : s.pos}`"
+              :style="`top: 0; object-position: ${s.banner ? 'center top' : s.pos}`"
             />
             <div
               class="absolute inset-0 bg-gradient-to-r"
@@ -606,11 +622,14 @@
       <!-- Edit `promos` below: id = fragrance id from the catalog; the button opens /crear?fragrance=ID -->
       <section
         id="promociones"
+        x-show="!feedLoaded || promos.length > 0"
         class="bg-wine-900 py-20 lg:py-24"
         x-data="{
           i: 0,
           perView: 1,
           timer: null,
+          feedLoaded: false,
+          shopOrigin: window.PERFUMAS_SHOP_ORIGIN || '',
           promos: [
             { id: 'ess-100-H', title: 'Sauvage', house: 'Inspirado en Christian Dior', promo: '20% de descuento', img: 'https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/sauvage-caballero-01M158KQK7JSF5E62YF0SRH452.jpeg' },
             { id: 'ess-79-M', title: 'Good Girl', house: 'Inspirado en Carolina Herrera', promo: '20% de descuento', img: 'https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/good-girl-dama-01M158AM33F3QTTK0RH27XD4VX.jpeg' },
@@ -628,9 +647,42 @@
           next() { this.i = this.i >= this.max() ? 0 : this.i + 1 },
           prev() { this.i = this.i <= 0 ? this.max() : this.i - 1 },
           start() { this.stop(); this.timer = setInterval(() => this.next(), 6000) },
-          stop() { clearInterval(this.timer) }
+          stop() { clearInterval(this.timer) },
+          link(p) { return p.href ? this.shopOrigin + p.href : `/crear?fragrance=${p.id}` },
+          gender(p) {
+            const g = (p.gender || '').toLowerCase()
+            if (g.startsWith('dama')) return 'Dama'
+            if (g.startsWith('caballero') || g.startsWith('hombre')) return 'Caballero'
+            if (g.startsWith('unisex')) return 'Unisex'
+            const m = /-([mhu])$/i.exec(p.id || '')
+            return m ? ({ m: 'Dama', h: 'Caballero', u: 'Unisex' })[m[1].toLowerCase()] : ''
+          },
+          loadPromos() {
+            const apply = (data) => {
+              if (data && Array.isArray(data.promos)) {
+                this.feedLoaded = true
+                this.promos = data.promos
+                if (this.i > this.max()) this.i = this.max()
+                return true
+              }
+              return false
+            }
+            const shopFeed = this.shopOrigin
+              ? fetch(`${this.shopOrigin}/api/promociones`)
+                  .then(r => (r.ok ? r.json() : null))
+                  .catch(() => null)
+              : Promise.resolve(null)
+            shopFeed
+              .then(data => {
+                if (apply(data)) return
+                fetch('./promociones.json')
+                  .then(r => (r.ok ? r.json() : null))
+                  .then(apply)
+                  .catch(() => {})
+              })
+          }
         }"
-        x-init="updatePerView(); window.addEventListener('resize', () => updatePerView()); start()"
+        x-init="updatePerView(); window.addEventListener('resize', () => updatePerView()); loadPromos(); start()"
         @mouseenter="stop()"
         @mouseleave="start()"
         aria-roledescription="carousel"
@@ -669,17 +721,24 @@
                         </div>
                       </div>
                       <div class="px-6 py-6 flex flex-col flex-1">
-                        <span
-                          class="inline-block self-start bg-gold-400 text-wine-950 text-[10px] font-bold uppercase tracking-[0.25em] px-3 py-1 rounded-sm mb-4"
-                          x-text="p.promo"
-                        ></span>
+                        <div class="flex items-center gap-2 mb-4">
+                          <span
+                            class="inline-block bg-gold-400 text-wine-950 text-[10px] font-bold uppercase tracking-[0.25em] px-3 py-1 rounded-sm"
+                            x-text="p.promo"
+                          ></span>
+                          <span
+                            x-show="gender(p)"
+                            class="inline-block border border-gold-400/50 text-gold-400 text-[10px] font-semibold uppercase tracking-[0.25em] px-3 py-1 rounded-sm"
+                            x-text="gender(p)"
+                          ></span>
+                        </div>
                         <h2
                           class="font-display text-2xl text-bone leading-tight mb-2"
                           x-text="p.title"
                         ></h2>
                         <p class="text-bone/60 text-sm mb-6" x-text="p.house"></p>
                         <a
-                          :href="`/crear?fragrance=${p.id}`"
+                          :href="link(p)"
                           class="mt-auto inline-flex items-center justify-center gap-3 bg-gold-400 hover:bg-gold-100 text-wine-950 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] rounded-sm transition-colors"
                         >
                           <span>Elegir esta fragancia</span>

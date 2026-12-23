@@ -217,6 +217,22 @@
         border-bottom: 1px solid rgba(202, 169, 105, 0.6);
         border-right: 1px solid rgba(202, 169, 105, 0.6);
       }
+    
+      /* Global scale-down on all screen sizes.
+         The header gets a counter-zoom so it keeps its original size. */
+      body {
+        zoom: 0.75;
+        background: #0a0a0a;
+      }
+      header {
+        position: sticky !important;
+        zoom: 1.15;
+      }
+      @media (max-width: 767px) {
+        main > section:first-child {
+          padding-top: 2.5rem !important;
+        }
+      }
     </style>
   </head>
 
@@ -231,8 +247,8 @@
     <header
       x-data="{ scrolled:false }"
       @scroll.window="scrolled = window.scrollY > 24"
-      :class="scrolled ? 'bg-wine-950/95 backdrop-blur-md py-3 shadow-lg shadow-black/30' : 'bg-wine-950/95 backdrop-blur-md py-2 md:py-6'"
-      class="fixed inset-x-0 top-0 z-50 transition-all duration-500"
+      :class="scrolled ? 'py-1 shadow-lg shadow-black/30' : 'py-1.5 md:py-2'"
+      class="fixed inset-x-0 top-0 z-50 bg-wine-950/95 backdrop-blur-md transition-all duration-500"
     >
       <div
         class="max-w-7xl mx-auto px-6 lg:px-10 flex items-end justify-between gap-4"
@@ -247,7 +263,7 @@
             <img
               src="/perfumas-crown.png"
               alt=""
-              class="h-[60px] md:h-[70px] w-auto -mb-2 md:-mb-3.5"
+              class="h-[48px] md:h-[56px] w-auto -mb-2 md:-mb-3.5"
               aria-hidden="true"
             />
           </a>

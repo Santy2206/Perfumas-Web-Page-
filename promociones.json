@@ -1,0 +1,113 @@
+{
+ "promos": [
+  {
+   "id": "ess-67-M",
+   "title": "Love Spell",
+   "house": "Inspirado en Victoria's Secret",
+   "promo": "40% de descuento",
+   "img": "https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/love-spell-dama-01M158F1TVFW5A0KCR4HY6FZJR.jpeg",
+   "href": "/crear?fragrance=ess-67-M",
+   "gender": "Dama"
+  },
+  {
+   "id": "ess-102-M",
+   "title": "Next Girlfriend",
+   "house": "Inspirado en Justin Bieber",
+   "promo": "40% de descuento",
+   "img": "https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/next-girlfriend-dama-01M158FXAQFMBGVX9R8F9WXTZQ.jpeg",
+   "href": "/crear?fragrance=ess-102-M",
+   "gender": "Dama"
+  },
+  {
+   "id": "ess-87-M",
+   "title": "5th Avenue",
+   "house": "Inspirado en Elizabeth Arden",
+   "promo": "40% de descuento",
+   "img": "https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/5th-avenue-dama-01M157ZNAMN8AAGEWMFACFVDBH.jpeg",
+   "href": "/crear?fragrance=ess-87-M",
+   "gender": "Dama"
+  },
+  {
+   "id": "ess-65-M",
+   "title": "Lady Emblem",
+   "house": "Inspirado en Montblanc",
+   "promo": "40% de descuento",
+   "img": "https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/lady-emblem-dama-01M158E43AA2YGF617GH78NWG5.jpeg",
+   "href": "/crear?fragrance=ess-65-M",
+   "gender": "Dama"
+  },
+  {
+   "id": "ess-93-M",
+   "title": "Ricci Ricci",
+   "house": "Inspirado en Nina Ricci",
+   "promo": "40% de descuento",
+   "img": "https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/ricci-ricci-dama-01M158K1YVRNN03V978QKTQYBX.jpeg",
+   "href": "/crear?fragrance=ess-93-M",
+   "gender": "Dama"
+  },
+  {
+   "id": "ess-99-M",
+   "title": "Aqva Divina",
+   "house": "Inspirado en Bvlgari",
+   "promo": "40% de descuento",
+   "img": "https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/aqva-divina-dama-01M15819SF06TPMW6DWPR3EFJC.jpeg",
+   "href": "/crear?fragrance=ess-99-M",
+   "gender": "Dama"
+  },
+  {
+   "id": "ess-90-M",
+   "title": "The Key",
+   "house": "Inspirado en Justin Bieber",
+   "promo": "40% de descuento",
+   "img": "https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/meow-dama-01M158FB0YSEMB47P3DAV27PRD.jpeg",
+   "href": "/crear?fragrance=ess-90-M",
+   "gender": "Dama"
+  },
+  {
+   "id": "ess-21-M",
+   "title": "Hugo Boss XX",
+   "house": "Inspirado en Hugo Boss",
+   "promo": "40% de descuento",
+   "img": "https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/hugo-boss-xx-dama-01M158BKY7K22Z9T5V32NBKT6K.jpeg",
+   "href": "/crear?fragrance=ess-21-M",
+   "gender": "Dama"
+  },
+  {
+   "id": "ess-69-M",
+   "title": "Elixir",
+   "house": "Inspirado en Shakira",
+   "promo": "40% de descuento",
+   "img": "https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/elixir-dama-01M1588M3YK1D8K2XNNHHCMW63.jpeg",
+   "href": "/crear?fragrance=ess-69-M",
+   "gender": "Dama"
+  },
+  {
+   "id": "ess-45-M",
+   "title": "Tresor",
+   "house": "Inspirado en Lancome",
+   "promo": "40% de descuento",
+   "img": "https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/tresor-dama-01M158P2TWS2JN3GJ1ZG5Y369A.jpeg",
+   "href": "/crear?fragrance=ess-45-M",
+   "gender": "Dama"
+  },
+  {
+   "id": "ess-70-M",
+   "title": "Blv",
+   "house": "Inspirado en Bvlgari",
+   "promo": "40% de descuento",
+   "img": "https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/blv-dama-01M1583KSCR75QE8YDJH0VSGP2.jpeg",
+   "href": "/crear?fragrance=ess-70-M",
+   "gender": "Dama"
+  },
+  {
+   "id": "ess-95-M",
+   "title": "La Panthere",
+   "house": "Inspirado en Cartier",
+   "promo": "40% de descuento",
+   "img": "https://imryfuqliytqhxszyxml.supabase.co/storage/v1/object/public/medusa/la-panthere-dama-01M158DM2N2PG06W59T5ZYPTQG.jpeg",
+   "href": "/crear?fragrance=ess-95-M",
+   "gender": "Dama"
+  }
+ ],
+ "count": 12
+}
